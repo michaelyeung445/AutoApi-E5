@@ -3,6 +3,29 @@
 
 AutoApi系列：AutoApi、AutoApiSecret、AutoApiSR、AutoApiS
 
+## Multi-LLM Deep Research Framework
+
+The repository now ships with a research orchestration module located at `multi_llm/`.
+It coordinates GPT-5, Gemini 2.5 Pro, and Sonnet 4.5 so they can:
+1. perform parallel analytical passes,
+2. enrich the conversation with heuristic search snippets,
+3. run a second reasoning loop over the expanded context, and
+4. route and fuse the strengths of each model into a single combined answer.
+
+### Quick start
+
+```python
+from multi_llm import build_default_framework
+
+framework = build_default_framework()
+result = framework.run("How should we launch a privacy-first data platform?")
+print(result.response)
+print(result.decision.rationale)
+```
+
+Run `python -m multi_llm` to see an end-to-end demonstration with the deterministic personas that ship by default.
+Replace the pseudo-clients with real SDK calls when wiring the framework to production LLM endpoints.
+
 # 置顶 #
 
 * 本项目只是提供一个自动、免费、无需额外设备的脚本运行方式，换句话说，**借用github的电脑/服务器来干活**。（因为原教程需要服务器/超长时间运转的设备，大部分人都不具备，本项目应运而生）
